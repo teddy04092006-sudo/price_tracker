@@ -1,0 +1,32 @@
+# Optional PostgreSQL backend:
+#   docker compose -f docker-compose.yml -f docker-compose.postgres.yml up -d --build
+x-pg-url: &pg_url postgresql+psycopg2://tracker:tracker@postgres:5432/tracker
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: tracker
+      POSTGRES_PASSWORD: tracker
+      POSTGRES_DB: tracker
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tracker -d tracker"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    environment:
+      DATABASE_URL: *pg_url
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  scheduler:
+    environment:
+      DATABASE_URL: *pg_url
+
+volumes:
+  pg-data:
