@@ -330,3 +330,12 @@ price_tracker/
 - `analyzer/` & `database/`: Price history storage and trend/drop analysis.
 - `api/` & `dashboard/`: Backend API and visualization dashboard.
 - `tests/`: Automated pytest test suite (`pytest.ini`, `conftest.py`).
+
+## Local Setup & Verification
+
+```bash
+python -m venv .venv
+pip install -r requirements.txt -r requirements-dev.txt
+pytest
+docker-compose up -d --build
+```
