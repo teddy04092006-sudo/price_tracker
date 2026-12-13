@@ -6,3 +6,11 @@ data/
 .env
 *.db
 *.pkl
+
+# Python & test artifacts
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+.DS_Store
