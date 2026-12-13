@@ -323,3 +323,10 @@ price_tracker/
 - SQLite is ideal for the demo; use PostgreSQL for multiple writers at scale (compose override included).
 - Alerts are computed on read (no notification channel yet) — next: email / Telegram / Zalo webhooks and an `Alerts` table with acknowledgement.
 - Add Alembic migrations, authentication on write endpoints, and a labelled real-review dataset to benchmark the sentiment model (optionally PhoBERT).
+
+## Architecture Overview
+
+- `scraper/` & `scheduler.py`: Automated price scraping pipelines (with Playwright support).
+- `analyzer/` & `database/`: Price history storage and trend/drop analysis.
+- `api/` & `dashboard/`: Backend API and visualization dashboard.
+- `tests/`: Automated pytest test suite (`pytest.ini`, `conftest.py`).
